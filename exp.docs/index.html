@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Watch Store — Premium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span class="pill">Up to 40% Off • New arrivals</span>
+      <span class="muted">Premium Watches • Official style demo</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="wrap header__inner">
+      <a class="logo" href="#">
+        <span class="logo__mark">⌚</span>
+        <span class="logo__text">WATCHES</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#">Luxury</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Smart</a>
+        <a href="#">Sale</a>
+      </nav>
+
+      <div class="actions">
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Search brand / model..." />
+          <button id="clearSearch" class="iconbtn" title="Clear">✕</button>
+        </div>
+
+        <button id="openWishlist" class="iconbtn" title="Wishlist">
+          ❤ <span id="wishCount" class="count">0</span>
+        </button>
+        <button id="openCart" class="iconbtn" title="Bag">
+          🛍 <span id="cartCount" class="count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div>
+        <h1>Premium Watch Collection</h1>
+        <p class="muted">
+          Minimal, zamonaviy katalog: filter, sort, wishlist, cart va quick view.
+        </p>
+        <div class="hero__stats">
+          <div class="stat"><b>Free delivery</b><span class="muted">over $150</span></div>
+          <div class="stat"><b>0% finance</b><span class="muted">demo monthly price</span></div>
+          <div class="stat"><b>2 year</b><span class="muted">warranty</span></div>
+        </div>
+      </div>
+
+      <div class="hero__card">
+        <div class="hero__cardTop">
+          <span class="badge">New Arrival</span>
+          <span class="muted">Limited availability</span>
+        </div>
+        <h3>Aurum Chrono 42</h3>
+        <p class="muted">Stainless steel • Sapphire glass • 10 ATM</p>
+        <button class="btn" id="scrollToProducts">Browse products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="wrap main" id="products">
+    <!-- Sidebar filters -->
+    <aside class="sidebar">
+      <div class="sideTitle">
+        <h2>Filters</h2>
+        <button class="link" id="resetFilters">Reset</button>
+      </div>
+
+      <div class="filter">
+        <h3>Category</h3>
+        <label class="chk"><input type="checkbox" class="f-cat" value="Luxury"> Luxury</label>
+        <label class="chk"><input type="checkbox" class="f-cat" value="Sport"> Sport</label>
+        <label class="chk"><input type="checkbox" class="f-cat" value="Smart"> Smart</label>
+        <label class="chk"><input type="checkbox" class="f-cat" value="Classic"> Classic</label>
+      </div>
+
+      <div class="filter">
+        <h3>Brand</h3>
+        <label class="chk"><input type="checkbox" class="f-brand" value="Aurum"> Aurum</label>
+        <label class="chk"><input type="checkbox" class="f-brand" value="Chronos"> Chronos</label>
+        <label class="chk"><input type="checkbox" class="f-brand" value="Nord"> Nord</label>
+        <label class="chk"><input type="checkbox" class="f-brand" value="Vanta"> Vanta</label>
+      </div>
+
+      <div class="filter">
+        <h3>Movement</h3>
+        <label class="chk"><input type="checkbox" class="f-move" value="Automatic"> Automatic</label>
+        <label class="chk"><input type="checkbox" class="f-move" value="Quartz"> Quartz</label>
+        <label class="chk"><input type="checkbox" class="f-move" value="Smart"> Smart</label>
+      </div>
+
+      <div class="filter">
+        <h3>Price (max)</h3>
+        <input id="priceMax" type="range" min="100" max="3000" step="50" value="3000" />
+        <div class="row">
+          <span class="muted">Up to</span>
+          <b id="priceMaxLabel">$3000</b>
+        </div>
+      </div>
+
+      <div class="filter">
+        <h3>Extras</h3>
+        <label class="chk"><input type="checkbox" id="onlyInStock"> In stock only</label>
+        <label class="chk"><input type="checkbox" id="onlyNew"> New arrivals</label>
+        <label class="chk"><input type="checkbox" id="onlySale"> On sale</label>
+      </div>
+
+      <div class="hint muted">
+        Tip: soatni bosing → “Quick view” ochiladi (variantlar + specs).
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <section class="content">
+      <div class="toolbar">
+        <div class="toolbar__left">
+          <h2 class="h2">Watches</h2>
+          <span class="muted" id="resultCount"></span>
+        </div>
+
+        <div class="toolbar__right">
+          <select id="sortBy" class="select">
+            <option value="recommended">Recommended</option>
+            <option value="priceLow">Price: low → high</option>
+            <option value="priceHigh">Price: high → low</option>
+            <option value="nameAZ">Name: A → Z</option>
+            <option value="nameZA">Name: Z → A</option>
+            <option value="latest">Latest additions</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalClose"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true">
+      <button class="iconbtn modal__x" id="modalX" title="Close">✕</button>
+
+      <div class="modal__body">
+        <div class="modal__imgWrap">
+          <img id="mImg" alt="Watch" />
+          <div class="badges" id="mBadges"></div>
+        </div>
+
+        <div class="modal__info">
+          <div class="kicker" id="mBrand"></div>
+          <h2 id="mName"></h2>
+
+          <div class="priceRow">
+            <div>
+              <div class="price" id="mPrice"></div>
+              <div class="muted small" id="mFinance"></div>
+            </div>
+            <button class="iconbtn" id="mWishBtn" title="Wishlist">❤</button>
+          </div>
+
+          <p class="muted" id="mDesc"></p>
+
+          <div class="variants">
+            <div>
+              <label>Color</label>
+              <select id="mColor" class="select"></select>
+            </div>
+            <div>
+              <label>Case size</label>
+              <select id="mSize" class="select"></select>
+            </div>
+            <div>
+              <label>Strap</label>
+              <select id="mStrap" class="select"></select>
+            </div>
+          </div>
+
+          <div class="specs">
+            <div class="spec"><span>Movement</span><b id="mMove"></b></div>
+            <div class="spec"><span>Water</span><b id="mWater"></b></div>
+            <div class="spec"><span>Glass</span><b id="mGlass"></b></div>
+            <div class="spec"><span>Case</span><b id="mCase"></b></div>
+            <div class="spec"><span>Stock</span><b id="mStock"></b></div>
+          </div>
+
+          <div class="ctaRow">
+            <button class="btn" id="mAddCart">Add to bag</button>
+            <button class="btn btn--ghost" id="mCopy">Copy details</button>
+          </div>
+
+          <div class="muted small">
+            * Finance/oylik to‘lov — demo hisob (narx/36). Goldsmiths’da ham shunga o‘xshash monthly ko‘rsatish bor. :contentReference[oaicite:1]{index=1}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close="cart"></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <h3>Bag</h3>
+        <button class="iconbtn" data-close="cart">✕</button>
+      </div>
+      <div class="drawer__list" id="cartList"></div>
+      <div class="drawer__foot">
+        <div class="row">
+          <span class="muted">Total</span>
+          <b id="cartTotal">$0</b>
+        </div>
+        <button class="btn" id="checkoutBtn">Checkout (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div class="drawer" id="wishDrawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close="wish"></div>
+    <div class="drawer__panel">
+      <div class="drawer__head">
+        <h3>Wishlist</h3>
+        <button class="iconbtn" data-close="wish">✕</button>
+      </div>
+      <div class="drawer__list" id="wishList"></div>
+      <div class="drawer__foot">
+        <button class="btn btn--ghost" id="clearWish">Clear wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="muted">© Watch Store — demo UI</span>
+      <span class="muted">Filters • Sort • Wishlist • Bag • Quick view</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
